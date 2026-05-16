@@ -1,7 +1,9 @@
-import type { Metadata } from "next";
+"use client";
+import { useState } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/Footer";
+import SplashScreen from "@/components/SplashScreen";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,22 +15,20 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata = {
-  title: "ClinicEase - Book Your Clinic Appointment Online",
-  description: "Book appointments with top doctors in Lagos from the comfort of your home.",
-};
-
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
+  const [showSplash, setShowSplash] = useState(true);
+
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}<Footer /></body>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col">
+        {showSplash && <SplashScreen onDone={() => setShowSplash(false)} />}
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }

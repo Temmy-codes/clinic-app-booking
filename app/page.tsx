@@ -6,7 +6,7 @@ export default function Home() {
     <main className="min-h-screen bg-gray-50">
       <Navbar />
       <section className="flex flex-col items-center justify-center text-center px-6 py-24">
-        <h1 className="text-5xl font-bold text-gray-800 mb-6">
+        <h1 className="text-3xl md:text-5xl font-bold text-gray-800 mb-6">
           Book Your Clinic Appointment <span className="text-blue-600">Online</span>
         </h1>
         <p className="text-gray-500 text-lg max-w-xl mb-10">
